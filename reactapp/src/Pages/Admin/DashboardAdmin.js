@@ -1,3 +1,6 @@
+import AcademyService from './AcademyService';
+import AdminService from './AdminService';
+import StudentService from './StudentServiceAdmin';
 import React, { useState } from 'react';
 import * as ReactBootStarp from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
@@ -34,6 +37,17 @@ export const AcademyAdmin = (props) => {
         })
     }, [])
 
+    const [counts, setCounts] = useState({ institutes: '-', courses: '-', students: '-' });
+
+    useEffect(() => {
+        Promise.all([AcademyService.getAllInstitute(), AdminService.getAllCourse(), StudentService.getAllStudents()])
+            .then(([institutes, courses, students]) => setCounts({
+                institutes: institutes.data.length,
+                courses: courses.data.length,
+                students: students.data.length
+            })).catch((error) => console.log(error));
+    }, [])
+
     const logOut = () => {
         sessionStorage.clear()
         localStorage.clear();
@@ -62,7 +76,7 @@ export const AcademyAdmin = (props) => {
 
             <ReactBootStarp.Navbar collapseOnSelect expand="lg" bg="dark" variant="dark">
                 <ReactBootStarp.Container>
-                    <ReactBootStarp.Navbar.Brand href="/admin/dashboard">PG_Admission</ReactBootStarp.Navbar.Brand>
+                    <ReactBootStarp.Navbar.Brand href="/admin/dashboard">Student Admission Portal</ReactBootStarp.Navbar.Brand>
                     <ReactBootStarp.Navbar.Toggle aria-controls="responsive-navbar-nav" />
                     <ReactBootStarp.Navbar.Collapse id="responsive-navbar-nav">
                         <ReactBootStarp.Nav className="me-auto">
@@ -83,10 +97,24 @@ export const AcademyAdmin = (props) => {
                     </ReactBootStarp.Navbar.Collapse>
                 </ReactBootStarp.Container>
             </ReactBootStarp.Navbar>
-
-
-
-
+            <br />
+            <ReactBootStarp.Container>
+                <ReactBootStarp.Row>
+                    {[['Institutes', counts.institutes, '/admin/academyadmin'],
+                      ['Courses', counts.courses, '/admin/courseadmin'],
+                      ['Enrolments', counts.students, '/admin/studentadmin']].map(([name, count, link]) => (
+                        <ReactBootStarp.Col md={4} key={name}>
+                            <ReactBootStarp.Card className="text-center mb-3">
+                                <ReactBootStarp.Card.Body>
+                                    <ReactBootStarp.Card.Title>{name}</ReactBootStarp.Card.Title>
+                                    <h2>{count}</h2>
+                                    <ReactBootStarp.Button href={link}>Open</ReactBootStarp.Button>
+                                </ReactBootStarp.Card.Body>
+                            </ReactBootStarp.Card>
+                        </ReactBootStarp.Col>
+                    ))}
+                </ReactBootStarp.Row>
+            </ReactBootStarp.Container>
         </div>
     )
 }

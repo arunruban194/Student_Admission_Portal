@@ -12,7 +12,7 @@ import com.example.demo.model.ReviewModel;
 import java.util.List;
 
 @Repository
-public interface ReviewRepository extends JpaRepository<ReviewModel, Integer> {
+public interface ReviewRepository extends JpaRepository<ReviewModel, Long> {
     @Query(value = "SELECT r.review, c.coursename, s.student_name FROM review r , course c , student s WHERE c.courseid = r.course_model_id AND s.studentid = r.student_user_id and s.studentid = :id", nativeQuery = true)
     List<String> findByStudentReviewModelId(@Param("id") int id);
 

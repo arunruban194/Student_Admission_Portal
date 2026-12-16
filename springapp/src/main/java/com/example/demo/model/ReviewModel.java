@@ -17,12 +17,12 @@ public class ReviewModel {
 	private String Comment;
 
 	// @JsonIgnore
-	@ManyToOne(cascade = CascadeType.ALL)
+	@ManyToOne
 	@JoinColumn(name = "student_user_id")
 	private AdmissionModel student;
 
 	// @JsonIgnore
-	@ManyToOne(cascade = CascadeType.ALL)
+	@ManyToOne
 	@JoinColumn(name = "course_model_id")
 	private CourseModel courseModel;
 

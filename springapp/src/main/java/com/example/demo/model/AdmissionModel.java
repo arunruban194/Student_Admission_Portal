@@ -1,6 +1,6 @@
 package com.example.demo.model;
 
-import java.util.Date;
+import java.time.LocalDate;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
@@ -24,7 +24,7 @@ public class AdmissionModel {
 
 	private String studentName;
 
-	private Date studentDoB;
+	private LocalDate studentDoB;
 
 	private String address;
 
@@ -76,11 +76,11 @@ public class AdmissionModel {
 		this.studentName = studentName;
 	}
 
-	public Date getStudentDoB() {
+	public LocalDate getStudentDoB() {
 		return studentDoB;
 	}
 
-	public void setStudentDoB(Date studentDoB) {
+	public void setStudentDoB(LocalDate studentDoB) {
 		this.studentDoB = studentDoB;
 	}
 
@@ -172,7 +172,7 @@ public class AdmissionModel {
 		this.id = id;
 	}
 
-	public AdmissionModel(int studentid, String studentName, Date studentDoB, String address, String mobile, int sslc,
+	public AdmissionModel(int studentid, String studentName, LocalDate studentDoB, String address, String mobile, int sslc,
 			int hsc, int diploma, String eligibility, int instituteid, String institutename, int courseid,
 			String coursename, long id) {
 		super();

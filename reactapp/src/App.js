@@ -2,10 +2,8 @@ import {BrowserRouter,Route,Routes} from 'react-router-dom';
 import Home from './Pages/HomePage/Home';
 import LoginPageAdmin from './Pages/Admin/LoginPageAdmin';
 import LoginPageUser from './Pages/User/LoginPageUser';
-import SignupAdmin from './Pages/Admin/SignupPageAdmin';
 import AuthAdmin from './Pages/Admin/AuthenticateAdmin';
 import AuthUser from './Pages/User/AuthenticateUser';
-import SignupPageAdminRed1 from './Pages/Admin/SignupPageAdminRed1';
 import DashboardAdmin from './Pages/Admin/DashboardAdmin';
 import StudentAdmin from './Pages/Admin/StudentAdmin';
 import CourseAdmin from './Pages/Admin/CourseAdmin';
@@ -23,20 +21,14 @@ import ProtectedRoute from './ProtectedRoute';
 import ProtectedRouteUser from './ProtectedRouteUser';
 import MoreInfoAdmin from './Pages/Admin/MoreInfoAdmin';
 import MoreInfoUser from './Pages/User/MoreInfoUser'
-import SignupPageAdminRe from './Pages/Admin/SignupPageAdminRe';
 import EnrollCourse from './Pages/User/EnrollCourse';
 import AddStudentAdmin from './Pages/Admin/AddStudentAdmin'
 import SignupPageUser from './Pages/User/SignupPageUser';
-import SignupPageUserRe from './Pages/User/SignupPageUserRed2';
-import SignupPageUserRed1 from './Pages/User/SignupPageUserRed1';
 import EditCourse from './Pages/Admin/EditCourse';
-import Mailer from './Pages/Admin/Mailer';
-import Redirect from './Pages/Admin/RedirectMailer';
 import EditInstitute from './Pages/Admin/EditInstitute';
 import EnrolledCourse from './Pages/User/EnrolledCourse';
 import Enrolldetail from './Pages/User/Enrolldetails';
 import EditEnroll from './Pages/User/EditEnroll';
-import StudentAdmission from './Pages/Admin/AddAdmissionStu'
 import EditStudentAdmin from './Pages/Admin/EditStudentAdmin';
 
 
@@ -48,18 +40,11 @@ function App() {
         <Routes>
           <Route path='/' element={<Home/>}/>
           <Route path="/admin/login" element={<LoginPageAdmin/>}/>
-          <Route path='/admin/signup' element={<SignupAdmin/>}/>
-          <Route path='/admin/signupredirect1/:username' element={<SignupPageAdminRed1/>}/>
-          <Route path='/admin/signupredirect2/:username' element={<SignupPageAdminRe/>}/>
           <Route path="/admin/Authentication" element={<AuthAdmin/>}/>
-          <Route path='/admin/mailer' element={<Mailer/>}/>
-          <Route path='/admin/redirected' element={<Redirect/>}/>
           
 
           <Route path="/user/login" element={<LoginPageUser/>}/>
           <Route path='/user/signup' element={<SignupPageUser/>}/>
-          <Route path='/user/signupredirect1/:username' element={<SignupPageUserRed1/>}/>
-          <Route path='/user/signupredirect2/:username' element={<SignupPageUserRe/>}/>
 
           <Route path="/user/Authentication" element={<AuthUser/>}/>
           
@@ -77,7 +62,6 @@ function App() {
             <Route path="/admin/addStudent" element={<AddStudentAdmin/>}/>
             <Route path="/admin/studentadmin" element={<StudentAdmin/>}/>
             <Route path="/admin/moreinfo" element={<MoreInfoAdmin/>}/>
-            <Route path="/admin/addstudent" element={<StudentAdmission/>}/>
             <Route path="/admin/editStudent/:studentid" element={<EditStudentAdmin/>}/>
 
           </Route>

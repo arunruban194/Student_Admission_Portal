@@ -1,3 +1,4 @@
+import { errorMessage } from '../../Api/http';
 import React from 'react'
 import * as ReactBootStarp from 'react-bootstrap';
 import '../Style.css';
@@ -39,10 +40,6 @@ function Enrolldetail() {
         }
     },)
 
-    const handleSubmit=(id)=>{
-        usenavigate("/admin/enrolledCourse/"+id)
-    }
-
     const UpdateEnroll = (e) => {
         e.preventDefault();
         const editStudent = { studentName, studentDoB, address, mobile, sslc, hsc, diploma, eligibility, id, courseid, coursename,instituteid,institutename }
@@ -50,7 +47,7 @@ function Enrolldetail() {
             EnrollService.updateStudent(studentid,editStudent).then((response)=>{
                 usenavigate("/admin/studentadmin")
             }).catch((error)=>{
-                console.log(error)
+                alert(errorMessage(error))
             })
         }else{
             EnrollService.addStudent(editStudent).then((response)=>{
@@ -105,21 +102,22 @@ function Enrolldetail() {
                 integrity="sha384-B4dIYHKNBt8Bc12p+WXckhzcICo0wtJAoU8YZTY5qE0Id1GSseTk6S+L3BlXeVIU" crossorigin="anonymous"></link>
             <ReactBootStarp.Navbar collapseOnSelect expand="lg" bg="dark" variant="dark">
                 <ReactBootStarp.Container>
-                    <ReactBootStarp.Navbar.Brand href="/user/dashboard">PG_Admission</ReactBootStarp.Navbar.Brand>
+                    <ReactBootStarp.Navbar.Brand href="/admin/dashboard">Student Admission Portal</ReactBootStarp.Navbar.Brand>
                     <ReactBootStarp.Navbar.Toggle aria-controls="responsive-navbar-nav" />
                     <ReactBootStarp.Navbar.Collapse id="responsive-navbar-nav">
                         <ReactBootStarp.Nav className="me-auto">
-                            <ReactBootStarp.Nav.Link href="/user/viewInstitute">Institute</ReactBootStarp.Nav.Link>
-                            <ReactBootStarp.Nav.Link onClick={()=>handleSubmit(data.id)}>Enrolled Courses</ReactBootStarp.Nav.Link>
-                            <ReactBootStarp.Nav.Link href="/user/news">News Feed</ReactBootStarp.Nav.Link>
+                            <ReactBootStarp.Nav.Link className="gradient " href="/admin/academyadmin">Academy</ReactBootStarp.Nav.Link>
+                            <ReactBootStarp.Nav.Link className="gradient" href="/admin/courseadmin">Course</ReactBootStarp.Nav.Link>
+                            <ReactBootStarp.Nav.Link className="gradient active" href="/admin/studentadmin">Students</ReactBootStarp.Nav.Link>
+
+                            <ReactBootStarp.Nav.Link className="gradient" href="/admin/news">News Feed</ReactBootStarp.Nav.Link>
                         </ReactBootStarp.Nav>
                         <ReactBootStarp.Nav>
-                            <ReactBootStarp.NavDropdown title="More Info" id="collasible-nav-dropdown">
-                                <ReactBootStarp.NavDropdown.Item href="/user/profile">Profile</ReactBootStarp.NavDropdown.Item>
-                                <ReactBootStarp.NavDropdown.Item href="/user/help">Help&Support</ReactBootStarp.NavDropdown.Item>
-                                <ReactBootStarp.NavDropdown.Item href="#action/3.3">About</ReactBootStarp.NavDropdown.Item>
+                            <ReactBootStarp.NavDropdown className="gradient" title="More Info" id="collasible-nav-dropdown">
+                                <ReactBootStarp.NavDropdown.Item href="/admin/Profile">Profile</ReactBootStarp.NavDropdown.Item>
+                                <ReactBootStarp.NavDropdown.Item href="/admin/moreinfo">About</ReactBootStarp.NavDropdown.Item>
                                 <ReactBootStarp.NavDropdown.Divider />
-                                <ReactBootStarp.NavDropdown.Item onClick={() => logOut()}>Logout</ReactBootStarp.NavDropdown.Item>
+                                <ReactBootStarp.NavDropdown.Item onClick={() => logOut()}>LogOut</ReactBootStarp.NavDropdown.Item>
                             </ReactBootStarp.NavDropdown>
                         </ReactBootStarp.Nav>
                     </ReactBootStarp.Navbar.Collapse>
@@ -138,7 +136,7 @@ function Enrolldetail() {
                                 <div className="textbox"><input type="text" id="studentName" value={studentName}
                                     onChange={(e) => setStudentName(e.target.value)} placeholder="enter Student Name" /></div>
 
-                                <div className="textbox"><input type="text" id="studentDoB" value={studentDoB}
+                                <div className="textbox"><input type="date" title="Date of birth" id="studentDoB" value={studentDoB}
                                     onChange={(e) => setStudentDoB(e.target.value)} placeholder="enter Data Birth" /></div>
 
 
@@ -155,19 +153,19 @@ function Enrolldetail() {
 
                             <div className="input3">
 
-                                <div className="textbox"><input type="text" id="sslc" value={sslc}
-                                    onChange={(e) => setSslc(e.target.value)} placeholder="enter sslc" /></div>
+                                <div className="textbox"><input type="number" id="sslc" value={sslc}
+                                    onChange={(e) => setSslc(e.target.value)} placeholder="SSLC mark" /></div>
 
-                                <div className="textbox"><input type="text" id="hsc" value={hsc}
-                                    onChange={(e) => setHsc(e.target.value)} placeholder="Enter hsc" /></div>
+                                <div className="textbox"><input type="number" id="hsc" value={hsc}
+                                    onChange={(e) => setHsc(e.target.value)} placeholder="HSC mark" /></div>
 
                             </div>
 
 
                             <div className="input4">
 
-                                <div className="textbox"><input type="text" id="diploma" value={diploma}
-                                    onChange={(e) => setDiploma(e.target.value)} placeholder="enter diploma" /></div>
+                                <div className="textbox"><input type="number" id="diploma" value={diploma}
+                                    onChange={(e) => setDiploma(e.target.value)} placeholder="Diploma mark (0 if none)" /></div>
 
                                 <div className="textbox"><input type="text" id="elgibility" value={eligibility}
                                     onChange={(e) => setEligibility(e.target.value)} placeholder="Enter Eligibilty" /></div>

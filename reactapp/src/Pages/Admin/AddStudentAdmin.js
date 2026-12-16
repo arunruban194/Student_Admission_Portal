@@ -1,5 +1,5 @@
+import http, { errorMessage } from '../../Api/http';
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
 import { useNavigate } from 'react-router-dom'
 import * as ReactBootStarp from 'react-bootstrap';
 import './AddOrUpdateStudent.css';
@@ -48,7 +48,7 @@ export default function AddStudent() {
 
     useEffect(() => {
         const getInstitute = async () => {
-            await axios.get("http://localhost:8080/institute/" + instituteid).then((res) => {
+            await http.get("/institute/" + instituteid).then((res) => {
                 let Institute = res.data;
                 setInstituteName(Institute.institutename);
             }).catch(err => {
@@ -56,15 +56,15 @@ export default function AddStudent() {
             })
         }
         const getCourse = async () => {
-            await axios.get("http://localhost:8080/course/" + courseid).then((res) => {
+            await http.get("/course/" + courseid).then((res) => {
                 setCourseName(res.data.coursename);
                 setInstituteId(res.data.instituteid);
             }).catch(err => {
                 console.log(err);
             })
         }
-        getCourse();
-        getInstitute();
+        if (courseid) getCourse();
+        if (instituteid) getInstitute();
 
     }, [courseid, data.id, instituteid])
 
@@ -72,16 +72,9 @@ export default function AddStudent() {
         e.preventDefault()
         const Student = { studentName, studentDoB, address, mobile, sslc, hsc, diploma, eligibility, instituteid, institutename, courseid, coursename, id }
         console.log(Student)
-        fetch("http://localhost:8080/student/addStudent", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(Student)
-        }).then(() => {
-            console.log("New Student Added")
-            console.log(studentName);
-
-        })
-        usenavigate('/admin/studentadmin');
+        http.post("/student/addStudent", Student).then(() => {
+            usenavigate('/admin/studentadmin');
+        }).catch((error) => alert(errorMessage(error)))
     }
 
 
@@ -97,7 +90,7 @@ export default function AddStudent() {
 
             <ReactBootStarp.Navbar collapseOnSelect expand="lg" bg="dark" variant="dark">
                 <ReactBootStarp.Container>
-                    <ReactBootStarp.Navbar.Brand href="/admin/dashboard">PG_Admission</ReactBootStarp.Navbar.Brand>
+                    <ReactBootStarp.Navbar.Brand href="/admin/dashboard">Student Admission Portal</ReactBootStarp.Navbar.Brand>
                     <ReactBootStarp.Navbar.Toggle aria-controls="responsive-navbar-nav" />
                     <ReactBootStarp.Navbar.Collapse id="responsive-navbar-nav">
                         <ReactBootStarp.Nav className="me-auto">
@@ -123,7 +116,7 @@ export default function AddStudent() {
                 <div className="input1">
                     <div className="textbox"><input type="text" id='StudentName' placeholder="enter Name" value={studentName} onChange={(e) => setStudentName(e.target.value)} /></div>
                     <td><label htmlFor="UserId">User Id:</label></td>
-                    <td><input type="text" id="UserId" name='UserId' value={id} onChange={(e) => setId(e.target.value)} /></td>
+                    <td><input type="number" id="UserId" name='UserId' value={id} onChange={(e) => setId(e.target.value)} /></td>
                     <div className="textbox">
                         <label htmlFor='DOB'>Date Of Birth :</label>
                         <input type="date" id='DOB' placeholder="enter Date Of Birth" value={studentDoB} onChange={(e) => setStudentDob(e.target.value)} /></div>
@@ -144,23 +137,23 @@ export default function AddStudent() {
                 </div>
             </div>
             <div className="input4">
-                <label>School Infrmation:</label>
+                <label>School Information:</label>
                 <table>
                     <tbody>
                         <tr>
                             <td><label htmlFor="SSLC">SSLC </label></td>
-                            <td><input type="text" id="SSLC" name='SSLC' value={sslc} onChange={(e) => setSSLC(e.target.value)} /></td>
+                            <td><input type="number" id="SSLC" name='SSLC' value={sslc} onChange={(e) => setSSLC(e.target.value)} /></td>
                             <td><label htmlFor="HSC">HSC:</label></td>
-                            <td><input type="text" id="HSC" name='HSC' value={hsc} onChange={(e) => setHSC(e.target.value)} /></td>
+                            <td><input type="number" id="HSC" name='HSC' value={hsc} onChange={(e) => setHSC(e.target.value)} /></td>
 
                         </tr>
 
                         <tr>
                             <td><label htmlFor="Diploma">Diploma</label></td>
-                            <td><input type="text" id="Diploma" name='Diploma' value={diploma} onChange={(e) => setDiploma(e.target.value)} /></td>
+                            <td><input type="number" id="Diploma" name='Diploma' value={diploma} onChange={(e) => setDiploma(e.target.value)} /></td>
 
                             <td><label htmlFor="CourseId">Course Id:</label></td>
-                            <td><input type="text" id="CourseId" name='UserId' value={courseid} onChange={(e) => setCourseId(e.target.value)} /></td>
+                            <td><input type="number" id="CourseId" name='UserId' value={courseid} onChange={(e) => setCourseId(e.target.value)} /></td>
 
                             <td><label htmlFor="CourseName">Course Name:</label></td>
                             <td><input type="text" id="CourseName" name='CourseName' value={coursename} onChange={(e) => setCourseName(e.target.value)} disabled /></td>
@@ -168,7 +161,7 @@ export default function AddStudent() {
                         </tr>
                         <tr>
                             <td><label htmlFor="InstituteId">Institute Id:</label></td>
-                            <td><input type="text" id="InstituteId" name='InstituteId' value={instituteid} onChange={(e) => setInstituteId(e.target.value)} /></td>
+                            <td><input type="number" id="InstituteId" name='InstituteId' value={instituteid} onChange={(e) => setInstituteId(e.target.value)} /></td>
                             <td><label htmlFor="InstituteName">Institute Name:</label></td>
                             <td><input type="text" id="InstituteName" name='InstituteName' value={institutename} onChange={(e) => setInstituteName(e.target.value)} disabled /></td>
 
@@ -183,7 +176,7 @@ export default function AddStudent() {
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center' }} >
                 <button type="button" id="submit" onClick={(e) => handleClick(e)} >Submit</button>
-                <button type="button" id="cancle" onClick={() => usenavigate(-1)} >Cancle</button>
+                <button type="button" id="cancle" onClick={() => usenavigate(-1)} >Cancel</button>
             </div>
         </div>
 

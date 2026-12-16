@@ -1,3 +1,4 @@
+import http, { errorMessage } from '../../Api/http';
 import React from 'react'
 import * as ReactBootStarp from 'react-bootstrap';
 import { useState,useEffect } from 'react'
@@ -34,14 +35,10 @@ function AddInstituteAdmin() {
         e.preventDefault()
         const addinstitute={institutename,institutedescription,instituteaddress,mobile,email}
         console.log(addinstitute)
-        fetch("http://localhost:8080/institute/addInstitute" ,{
-            method:"POST",
-            headers:{"Content-Type":"application/json"},
-            body:JSON.stringify(addinstitute)
-        }).then(()=>{
+        http.post("/institute/addInstitute", addinstitute).then(()=>{
             usenavigate('/admin/academyadmin')
             console.log("New Institute Added")
-        })
+        }).catch((error)=>alert(errorMessage(error)))
     }
 
     const logOut=()=>{
@@ -58,7 +55,7 @@ function AddInstituteAdmin() {
     <div className='area'>
     <ReactBootStarp.Navbar collapseOnSelect expand="lg" bg="dark" variant="dark">
     <ReactBootStarp.Container>
-        <ReactBootStarp.Navbar.Brand href="/admin/dashboard">PG_Admission</ReactBootStarp.Navbar.Brand>
+        <ReactBootStarp.Navbar.Brand href="/admin/dashboard">Student Admission Portal</ReactBootStarp.Navbar.Brand>
         <ReactBootStarp.Navbar.Toggle aria-controls="responsive-navbar-nav" />
         <ReactBootStarp.Navbar.Collapse id="responsive-navbar-nav">
         <ReactBootStarp.Nav className="me-auto">
@@ -71,7 +68,6 @@ function AddInstituteAdmin() {
     <ReactBootStarp.Nav>
       <ReactBootStarp.NavDropdown className="gradient" title="More Info" id="collasible-nav-dropdown">
         <ReactBootStarp.NavDropdown.Item href="/admin/Profile">Profile</ReactBootStarp.NavDropdown.Item>
-        <ReactBootStarp.NavDropdown.Item href="#action/3.2">Help&Support</ReactBootStarp.NavDropdown.Item>
         <ReactBootStarp.NavDropdown.Item href="/admin/moreinfo">About</ReactBootStarp.NavDropdown.Item>
         <ReactBootStarp.NavDropdown.Divider />
         <ReactBootStarp.NavDropdown.Item onClick={() =>logOut()}>LogOut</ReactBootStarp.NavDropdown.Item>
@@ -86,7 +82,7 @@ function AddInstituteAdmin() {
     <ReactBootStarp.Form>
     <ReactBootStarp.Row className="mb-3">
         <ReactBootStarp.Form.Group as={ReactBootStarp.Col} controlId="formGridEmail">
-        <ReactBootStarp.Form.Label>CourseName</ReactBootStarp.Form.Label>
+        <ReactBootStarp.Form.Label>Institute Name</ReactBootStarp.Form.Label>
             <ReactBootStarp.Form.Control type="text" id="institutename" value={institutename}
             onChange={(e)=>setInstitutename(e.target.value)} placeholder="Enter Institute Name" />
         </ReactBootStarp.Form.Group>
@@ -118,7 +114,7 @@ function AddInstituteAdmin() {
 
 
         <div className="text-center">
-            <ReactBootStarp.Button variant="success" size="lg" type="submit" onClick={handleClick} href="/admin/viewCourse">
+            <ReactBootStarp.Button variant="success" size="lg" type="submit" onClick={handleClick}>
                 Submit
             </ReactBootStarp.Button>
         </div>

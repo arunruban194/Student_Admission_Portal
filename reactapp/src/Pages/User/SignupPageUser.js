@@ -1,12 +1,10 @@
-
+import { userSignup } from '../../Api/AuthenticationService';
+import { errorMessage } from '../../Api/http';
 import { useNavigate } from 'react-router-dom';
 import React, { useState } from "react";
 import '../Style.css';
 
 
-export const getFakeLogin=()=>{
-    return( sessionStorage.getItem("loggedIn")==="admin"?true:false)
-}
 
 
 const SignupPageUser = ({loading, error, ...props})=> {
@@ -15,7 +13,6 @@ const SignupPageUser = ({loading, error, ...props})=> {
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
     const [phonenumber, setPhonenumber] = useState('')
-    const [enabled] = useState('true')
 
 
 
@@ -23,27 +20,11 @@ const SignupPageUser = ({loading, error, ...props})=> {
 
     const handleClick = (e) => {
         e.preventDefault()
-        const addUser = { username, email, password, phonenumber, enabled }
-        console.log(addUser)
-        fetch("http://localhost:8080/users/addUser", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(addUser)
-        }).then((res) => {
-            console.log(res)
-            if(!res.ok){
-                throw Error('Could Not Enter Element')
-               
-            }
-            if(res.ok){
-                usenavigate("/user/signupredirect1/"+username)
-                sessionStorage.setItem("loggedIn","admin");
-                console.log("New User Added")
-            }
-        }).catch(err=>{
-            alert("User Already Exists")
-            console.log(err.message)
-        })
+        const addUser = { username, email, password, phonenumber }
+        userSignup(addUser).then(() => {
+            alert("Account created. Please log in.")
+            usenavigate("/user/login")
+        }).catch((error) => alert(errorMessage(error)))
 
 
 
@@ -80,13 +61,10 @@ const SignupPageUser = ({loading, error, ...props})=> {
                                 <div className="form-group">
                                     <ul className="nav nav-tabs nav-justified" id="myTab" role="tablist">
                                         <li className="nav-item">
-                                            <a className="nav-link" id="home-tab" data-toggle="tab" href="/admin/mailer" role="tab" aria-controls="home" aria-selected="false">Admin</a>
-                                        </li>
-                                        <li className="nav-item">
                                             <a className="nav-link active" id="profile-tab" data-toggle="tab" href="/user/signup" role="tab" aria-controls="profile" aria-selected="true">User</a>
                                         </li>
                                     </ul>
-                                    <input type="text" className="form-control" id="username" value={username}
+                                    <input type="email" className="form-control" id="username" value={username}
                                         onChange={(e) => setUsername(e.target.value)} placeholder="Your Email *" required />
                                 </div>
                                 <div className="form-group">
@@ -95,11 +73,11 @@ const SignupPageUser = ({loading, error, ...props})=> {
                                         placeholder="Your Phone *" value={phonenumber} required />
                                 </div>
                                 <div className="form-group">
-                                    <input type="text" className="form-control" placeholder="Username *" onChange={(e) => setEmail(e.target.value)}
+                                    <input type="text" className="form-control" placeholder="Your Name *" onChange={(e) => setEmail(e.target.value)}
                                         id="email" value={email} required />
                                 </div>
                                 <div className="form-group">
-                                    <input type="password" className="form-control" placeholder="Password *" value={password}
+                                    <input type="password" minLength={8} className="form-control" placeholder="Password (8 or more characters) *" value={password}
                                         onChange={(e) => setPassword(e.target.value)} id="password" required />
                                 </div>
                                 <div className="invalid-feedback">
@@ -110,7 +88,7 @@ const SignupPageUser = ({loading, error, ...props})=> {
 
                                 <p class="signup">
                                     Already have an account ?
-                                    <a href="/admin/login" onclick="toggleForm">Sign in.</a>
+                                    <a href="/user/login" onclick="toggleForm">Sign in.</a>
                                 </p>
                             </form>
                         </div>

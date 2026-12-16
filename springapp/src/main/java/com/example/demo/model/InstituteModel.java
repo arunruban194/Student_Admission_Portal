@@ -26,7 +26,7 @@ public class InstituteModel {
 	private String email;
 	
 	@OneToMany(cascade = CascadeType.ALL)
-	@JoinColumn(name = "instituteid", referencedColumnName = "instituteid")
+	@JoinColumn(name = "instituteid", referencedColumnName = "instituteid", updatable = false)
 	List<CourseModel>course = new ArrayList<>();
 
 

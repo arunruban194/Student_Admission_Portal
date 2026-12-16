@@ -92,7 +92,7 @@ export const Institute = (props) => {
                 integrity="sha384-B4dIYHKNBt8Bc12p+WXckhzcICo0wtJAoU8YZTY5qE0Id1GSseTk6S+L3BlXeVIU" crossorigin="anonymous"></link>
             <ReactBootStarp.Navbar collapseOnSelect expand="lg" bg="dark" variant="dark">
                 <ReactBootStarp.Container>
-                    <ReactBootStarp.Navbar.Brand href="/user/dashboard">PG_Admission</ReactBootStarp.Navbar.Brand>
+                    <ReactBootStarp.Navbar.Brand href="/user/dashboard">Student Admission Portal</ReactBootStarp.Navbar.Brand>
                     <ReactBootStarp.Navbar.Toggle aria-controls="responsive-navbar-nav" />
                     <ReactBootStarp.Navbar.Collapse id="responsive-navbar-nav">
                         <ReactBootStarp.Nav className="me-auto">
@@ -104,7 +104,7 @@ export const Institute = (props) => {
                             <ReactBootStarp.NavDropdown title="More Info" id="collasible-nav-dropdown">
                                 <ReactBootStarp.NavDropdown.Item href="/user/profile">Profile</ReactBootStarp.NavDropdown.Item>
                                 <ReactBootStarp.NavDropdown.Item href="/user/help">Help&Support</ReactBootStarp.NavDropdown.Item>
-                                <ReactBootStarp.NavDropdown.Item href="#action/3.3">About</ReactBootStarp.NavDropdown.Item>
+                                <ReactBootStarp.NavDropdown.Item href="/user/moreinfo">About</ReactBootStarp.NavDropdown.Item>
                                 <ReactBootStarp.NavDropdown.Divider />
                                 <ReactBootStarp.NavDropdown.Item onClick={() => logOut()}>Logout</ReactBootStarp.NavDropdown.Item>
                             </ReactBootStarp.NavDropdown>
@@ -127,7 +127,7 @@ export const Institute = (props) => {
             <div>
                 {
                     
-                    course.map(
+                    course.filter(course => course.coursename.toLowerCase().includes(query.toLowerCase())).map(
                         course=>
                             <div>
                                 <ReactBootStarp.Card>

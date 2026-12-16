@@ -53,7 +53,7 @@ export const Dashboard = (props) => {
 
             <ReactBootStarp.Navbar collapseOnSelect expand="lg" bg="dark" variant="dark">
                 <ReactBootStarp.Container>
-                    <ReactBootStarp.Navbar.Brand href="/user/dashboard">PG_Admission</ReactBootStarp.Navbar.Brand>
+                    <ReactBootStarp.Navbar.Brand href="/user/dashboard">Student Admission Portal</ReactBootStarp.Navbar.Brand>
                     <ReactBootStarp.Navbar.Toggle aria-controls="responsive-navbar-nav" />
                     <ReactBootStarp.Navbar.Collapse id="responsive-navbar-nav">
                         <ReactBootStarp.Nav className="me-auto">
@@ -73,14 +73,17 @@ export const Dashboard = (props) => {
                     </ReactBootStarp.Navbar.Collapse>
                 </ReactBootStarp.Container>
             </ReactBootStarp.Navbar>
-
-            
-
-
-
-
-
-
+            <br />
+            <ReactBootStarp.Container>
+                <ReactBootStarp.Card className="text-center">
+                    <ReactBootStarp.Card.Body>
+                        <ReactBootStarp.Card.Title>Welcome {data.email}</ReactBootStarp.Card.Title>
+                        <p>Choose an institute to enrol in a course, or check the courses you already enrolled in.</p>
+                        <ReactBootStarp.Button href="/user/viewInstitute">View Institutes</ReactBootStarp.Button>{' '}
+                        <ReactBootStarp.Button variant="success" onClick={() => handleSubmit(data.id)}>My Enrolments</ReactBootStarp.Button>
+                    </ReactBootStarp.Card.Body>
+                </ReactBootStarp.Card>
+            </ReactBootStarp.Container>
         </div>
     )
 }

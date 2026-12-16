@@ -1,3 +1,4 @@
+import { errorMessage } from '../../Api/http';
 import React, { useState } from 'react';
 import { useEffect } from 'react';
 import * as ReactBootStarp from 'react-bootstrap';
@@ -46,7 +47,7 @@ function CourseAdmin() {
             getAllCourse();
             alert("The Course Deleted SucessFully")
         }).catch(error => {
-            console.log(error);
+            alert(errorMessage(error));
         })
     }
 
@@ -88,7 +89,7 @@ function CourseAdmin() {
                 integrity="sha384-B4dIYHKNBt8Bc12p+WXckhzcICo0wtJAoU8YZTY5qE0Id1GSseTk6S+L3BlXeVIU" crossorigin="anonymous"></link>
             <ReactBootStarp.Navbar collapseOnSelect expand="lg" bg="dark" variant="dark">
                 <ReactBootStarp.Container>
-                    <ReactBootStarp.Navbar.Brand href="/admin/dashboard">PG_Admission</ReactBootStarp.Navbar.Brand>
+                    <ReactBootStarp.Navbar.Brand href="/admin/dashboard">Student Admission Portal</ReactBootStarp.Navbar.Brand>
                     <ReactBootStarp.Navbar.Toggle aria-controls="responsive-navbar-nav" />
                     <ReactBootStarp.Navbar.Collapse id="responsive-navbar-nav">
                         <ReactBootStarp.Nav className="me-auto">
@@ -129,7 +130,7 @@ function CourseAdmin() {
             <div>
                 {
 
-                    course.filter(course => course.coursename.toLowerCase().includes(query)).map(
+                    course.filter(course => course.coursename.toLowerCase().includes(query.toLowerCase())).map(
                         course =>
                             <div>
                                 <ReactBootStarp.Card>

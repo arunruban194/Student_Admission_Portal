@@ -1,3 +1,4 @@
+import { errorMessage } from '../../Api/http';
 import React, { useState } from 'react';
 import * as ReactBootStarp from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
@@ -42,10 +43,8 @@ export const StudentAdmin = (props) => {
     }, [])
 
     const getAllStudents = () => {
-        fetch("http://localhost:8080/student/viewStudents")
-            .then(res => res.json())
-            .then((result) => {
-                setStudent(result)
+        Service.getAllStudents().then((response) => {
+            setStudent(response.data)
             }).catch(error => {
                 console.log(error);
             })
@@ -56,7 +55,7 @@ export const StudentAdmin = (props) => {
                 getAllStudents();
                 alert("The Student Deleted SucessFully")
             }).catch(error => {
-                console.log(error);
+                alert(errorMessage(error));
 
             })
 
@@ -87,7 +86,7 @@ export const StudentAdmin = (props) => {
                 integrity="sha384-B4dIYHKNBt8Bc12p+WXckhzcICo0wtJAoU8YZTY5qE0Id1GSseTk6S+L3BlXeVIU" crossorigin="anonymous"></link>
             <ReactBootStarp.Navbar collapseOnSelect expand="lg" bg="dark" variant="dark">
                 <ReactBootStarp.Container>
-                    <ReactBootStarp.Navbar.Brand href="/admin/dashboard">PG_Admission</ReactBootStarp.Navbar.Brand>
+                    <ReactBootStarp.Navbar.Brand href="/admin/dashboard">Student Admission Portal</ReactBootStarp.Navbar.Brand>
                     <ReactBootStarp.Navbar.Toggle aria-controls="responsive-navbar-nav" />
                     <ReactBootStarp.Navbar.Collapse id="responsive-navbar-nav">
                         <ReactBootStarp.Nav className="me-auto">
@@ -132,7 +131,7 @@ export const StudentAdmin = (props) => {
             <div>
             
             {
-                student.filter(student=>student.studentName.toLowerCase().includes(query)).map(student => (
+                student.filter(student=>student.studentName.toLowerCase().includes(query.toLowerCase())).map(student => (
 
                     <div>
                         <ReactBootStarp.Card>

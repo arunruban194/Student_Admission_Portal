@@ -1,5 +1,6 @@
 package com.example.demo.config;
 
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import java.io.IOException;
 
 import javax.servlet.FilterChain;
@@ -36,6 +37,7 @@ public class JWTAuthenticationFilter extends OncePerRequestFilter{
 				String username = jwtTokenHelper.getUsernameFromToken(authToken);
 				
 				if(null!=username) {
+					try {
 					
 					UserDetails userDetails=userDetailsService.loadUserByUsername(username);
 					
@@ -47,6 +49,9 @@ public class JWTAuthenticationFilter extends OncePerRequestFilter{
 						
 						SecurityContextHolder.getContext().setAuthentication(authentication);
 						
+					}
+					} catch (UsernameNotFoundException e) {
+						// old token of a user that no longer exists: treat as not logged in
 					}
 				}
 			}

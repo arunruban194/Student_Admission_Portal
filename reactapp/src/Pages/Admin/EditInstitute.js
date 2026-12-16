@@ -1,3 +1,4 @@
+import { errorMessage } from '../../Api/http';
 import React,{useState,useEffect} from 'react'
 import {useNavigate,useParams} from 'react-router-dom'
 import * as ReactBootStarp from 'react-bootstrap';
@@ -22,7 +23,7 @@ const UpdateComponent=()=>{
             AcademyService.updateInstitute(instituteid,institute).then((response)=>{
                 navigate('/admin/academyadmin')
             }).catch(error=>{
-                console.log(error)
+                alert(errorMessage(error))
             })
         }else{
             AcademyService.addInstitute(institute).then((response)=>{
@@ -63,7 +64,7 @@ const UpdateComponent=()=>{
             setInstitutedescription(response.data.institutedescription)
             setInstituteaddress(response.data.instituteaddress)
             setMobile(response.data.mobile)
-            setEmail(response.data.mobile)
+            setEmail(response.data.email)
         }).catch(error=>{
             console.log(error)
         })
@@ -74,7 +75,7 @@ const UpdateComponent=()=>{
         <div className='area'>
         <ReactBootStarp.Navbar collapseOnSelect expand="lg" bg="dark" variant="dark">
     <ReactBootStarp.Container>
-        <ReactBootStarp.Navbar.Brand href="/admin/dashboard">PG_Admission</ReactBootStarp.Navbar.Brand>
+        <ReactBootStarp.Navbar.Brand href="/admin/dashboard">Student Admission Portal</ReactBootStarp.Navbar.Brand>
         <ReactBootStarp.Navbar.Toggle aria-controls="responsive-navbar-nav" />
         <ReactBootStarp.Navbar.Collapse id="responsive-navbar-nav">
         <ReactBootStarp.Nav className="me-auto">
@@ -87,7 +88,6 @@ const UpdateComponent=()=>{
     <ReactBootStarp.Nav>
       <ReactBootStarp.NavDropdown className="gradient" title="More Info" id="collasible-nav-dropdown">
         <ReactBootStarp.NavDropdown.Item href="/admin/Profile">Profile</ReactBootStarp.NavDropdown.Item>
-        <ReactBootStarp.NavDropdown.Item href="#action/3.2">Help&Support</ReactBootStarp.NavDropdown.Item>
         <ReactBootStarp.NavDropdown.Item href="/admin/moreinfo">About</ReactBootStarp.NavDropdown.Item>
         <ReactBootStarp.NavDropdown.Divider />
         <ReactBootStarp.NavDropdown.Item onClick={() =>logOut()}>LogOut</ReactBootStarp.NavDropdown.Item>

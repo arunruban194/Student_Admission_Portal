@@ -41,7 +41,7 @@ export const Help=()=>{
             
             <ReactBootStarp.Navbar collapseOnSelect expand="lg" bg="dark" variant="dark">
     <ReactBootStarp.Container>
-        <ReactBootStarp.Navbar.Brand href="/user/dashboard">PG_Admission</ReactBootStarp.Navbar.Brand>
+        <ReactBootStarp.Navbar.Brand href="/user/dashboard">Student Admission Portal</ReactBootStarp.Navbar.Brand>
         <ReactBootStarp.Navbar.Toggle aria-controls="responsive-navbar-nav" />
         <ReactBootStarp.Navbar.Collapse id="responsive-navbar-nav">
         <ReactBootStarp.Nav className="me-auto">
@@ -61,55 +61,17 @@ export const Help=()=>{
       </ReactBootStarp.Navbar.Collapse>
     </ReactBootStarp.Container>
     </ReactBootStarp.Navbar>
-
-<br></br>
-
-<div>
-    <div class="container">
-	<div class="row">
-		<form action="" method="post" class="smart-green">
-    <h1>Enquiry
-        <span>Please fill all the texts in the fields.</span>
-    </h1>
-    <label>
-        <span>Your Name :</span>
-        <input id="name" type="text" name="name" placeholder="Your Full Name" />
-       
-    </label>
-   
-    <label>
-        <span>Your Email :</span>
-        <input id="email" type="email" name="email" placeholder="Valid Email Address" />
-         
-    </label>
-    
-    <label>
-        <span>Your Phone :</span>
-        <input id="Phone" type="email" name="Phone" placeholder="Valid Phone Number" />
-    </label>
-    
-    <label>
-        <span>Subject :</span><input id="Subject" type="text" name="Subject" placeholder="Your Full Subject" />
-    </label>  
-    
-    <label>
-        <span>Message :</span>
-        <textarea id="message" name="message" placeholder="Your Message to Us"></textarea>
-    </label>
-       
-     <label>
-        <span> </span>
-        <input type="button" class="button" value="Send" />
-    </label>    
-</form>
-</div>
-
-</div>
-
-</div>
-
-
-        
+            <br />
+            <ReactBootStarp.Container>
+                <ReactBootStarp.Card>
+                    <ReactBootStarp.Card.Body>
+                        <ReactBootStarp.Card.Title>Help</ReactBootStarp.Card.Title>
+                        <p><b>How do I enrol?</b> Open Institute, choose Enroll Course, pick a course and fill the form.</p>
+                        <p><b>How do I change or cancel an enrolment?</b> Open Enrolled Courses and use Edit or Delete Admission.</p>
+                        <p><b>I can't see any course.</b> An admin has to add an institute and its courses first.</p>
+                    </ReactBootStarp.Card.Body>
+                </ReactBootStarp.Card>
+            </ReactBootStarp.Container>
         </div>
     )
 }

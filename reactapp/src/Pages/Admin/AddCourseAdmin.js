@@ -1,3 +1,4 @@
+import http, { errorMessage } from '../../Api/http';
 import React from 'react'
 import * as ReactBootStarp from 'react-bootstrap';
 import { useState } from 'react'
@@ -16,14 +17,10 @@ function AddCourseAdmin() {
         e.preventDefault()
         const addcourse={coursename,courseDescription,courseDuration,instituteid}
         console.log(addcourse)
-        fetch("http://localhost:8080/course/addCourse" ,{
-            method:"POST",
-            headers:{"Content-Type":"application/json"},
-            body:JSON.stringify(addcourse)
-        }).then(()=>{
+        http.post("/course/addCourse", addcourse).then(()=>{
             usenavigate("/admin/courseadmin")
             console.log("New Course Added")
-        })
+        }).catch((error)=>alert(errorMessage(error)))
     }
 
     const logOut=()=>{
@@ -58,7 +55,7 @@ function AddCourseAdmin() {
     <div className='area'>
     <ReactBootStarp.Navbar collapseOnSelect expand="lg" bg="dark" variant="dark">
     <ReactBootStarp.Container>
-        <ReactBootStarp.Navbar.Brand href="/admin/dashboard">PG_Admission</ReactBootStarp.Navbar.Brand>
+        <ReactBootStarp.Navbar.Brand href="/admin/dashboard">Student Admission Portal</ReactBootStarp.Navbar.Brand>
         <ReactBootStarp.Navbar.Toggle aria-controls="responsive-navbar-nav" />
         <ReactBootStarp.Navbar.Collapse id="responsive-navbar-nav">
         <ReactBootStarp.Nav className="me-auto">
@@ -71,7 +68,6 @@ function AddCourseAdmin() {
     <ReactBootStarp.Nav>
       <ReactBootStarp.NavDropdown className="gradient" title="More Info" id="collasible-nav-dropdown">
         <ReactBootStarp.NavDropdown.Item href="/admin/Profile">Profile</ReactBootStarp.NavDropdown.Item>
-        <ReactBootStarp.NavDropdown.Item href="#action/3.2">Help&Support</ReactBootStarp.NavDropdown.Item>
         <ReactBootStarp.NavDropdown.Item href="/admin/moreinfo">About</ReactBootStarp.NavDropdown.Item>
         <ReactBootStarp.NavDropdown.Divider />
         <ReactBootStarp.NavDropdown.Item onClick={() =>logOut()}>LogOut</ReactBootStarp.NavDropdown.Item>
@@ -115,8 +111,8 @@ function AddCourseAdmin() {
             </div>
             
             <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center' }} >
-                <button type="button" id="submit" onClick={handleClick} href="/admin/viewCourse">Submit</button>
-                <button type="button" id="cancle" href="/admin/viewCourse" >Cancle</button>
+                <button type="button" id="submit" onClick={handleClick}>Submit</button>
+                <button type="button" id="cancle" onClick={()=>usenavigate(-1)}>Cancel</button>
             </div>
             </ReactBootStarp.Card.Body>
         </ReactBootStarp.Card>

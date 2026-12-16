@@ -52,6 +52,8 @@ public class InstituteController {
 		institutes.setInstitutename(institute.getInstitutename());
 		institutes.setInstitutedescription(institute.getInstitutedescription());
 		institutes.setInstituteaddress(institute.getInstituteaddress());
+		institutes.setMobile(institute.getMobile());
+		institutes.setEmail(institute.getEmail());
 		InstituteModel updatedInstitute = instituteservice.saveInstitute(institutes);
 		return ResponseEntity.ok(updatedInstitute);
 	}

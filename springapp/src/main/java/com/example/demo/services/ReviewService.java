@@ -24,11 +24,11 @@ public class ReviewService {
 	}
 
 	public ReviewModel getReviewById(int id) {
-		return ReviewRepo.findById(id).get();
+		return ReviewRepo.findById((long) id).get();
 	}
 
 	public void DeleteReview(int id) {
-		ReviewRepo.deleteById(id);
+		ReviewRepo.deleteById((long) id);
 	}
 
 	public ReviewModel UpdateReview(ReviewModel review) {
@@ -42,9 +42,10 @@ public class ReviewService {
 	}
 
 	public void EditRating(int id, int rating) {
-		ReviewModel review = ReviewRepo.findById(id).get();
+		ReviewModel review = ReviewRepo.findById((long) id).get();
 		if (review != null) {
 			review.setReview(rating);
+			ReviewRepo.save(review);
 		}
 	}
 

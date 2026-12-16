@@ -142,10 +142,6 @@ const LoginPage = ({ loading, error, ...props }) => {
 
                                                     </button>
                                                 </div>
-                                                <p class="signup">
-                                                    Don't have an account ?
-                                                    <a href="/admin/mailer" onclick="toggleForm();">Sign Up.</a>
-                                                </p>
                                             </form>
                                             {error &&
                                                 <Alert style={{ marginTop: '20px' }} variant="danger">

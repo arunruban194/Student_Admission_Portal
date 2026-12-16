@@ -1,3 +1,4 @@
+import { errorMessage } from '../../Api/http';
 import React,{useState,useEffect} from 'react'
 import {useNavigate,useParams} from 'react-router-dom'
 import * as ReactBootStarp from 'react-bootstrap';
@@ -21,7 +22,7 @@ const UpdateComponent=()=>{
             AdminService.updateCourse(courseid,course).then((response)=>{
                 navigate('/admin/courseadmin')
             }).catch(error=>{
-                console.log(error)
+                alert(errorMessage(error))
             })
         }else{
             AdminService.addCourse(course).then((response)=>{
@@ -74,7 +75,7 @@ const UpdateComponent=()=>{
         <div className='area'>
         <ReactBootStarp.Navbar collapseOnSelect expand="lg" bg="dark" variant="dark">
     <ReactBootStarp.Container>
-        <ReactBootStarp.Navbar.Brand href="/admin/dashboard">PG_Admission</ReactBootStarp.Navbar.Brand>
+        <ReactBootStarp.Navbar.Brand href="/admin/dashboard">Student Admission Portal</ReactBootStarp.Navbar.Brand>
         <ReactBootStarp.Navbar.Toggle aria-controls="responsive-navbar-nav" />
         <ReactBootStarp.Navbar.Collapse id="responsive-navbar-nav">
         <ReactBootStarp.Nav className="me-auto">
@@ -87,7 +88,6 @@ const UpdateComponent=()=>{
     <ReactBootStarp.Nav>
       <ReactBootStarp.NavDropdown className="gradient" title="More Info" id="collasible-nav-dropdown">
         <ReactBootStarp.NavDropdown.Item href="/admin/Profile">Profile</ReactBootStarp.NavDropdown.Item>
-        <ReactBootStarp.NavDropdown.Item href="#action/3.2">Help&Support</ReactBootStarp.NavDropdown.Item>
         <ReactBootStarp.NavDropdown.Item href="/admin/moreinfo">About</ReactBootStarp.NavDropdown.Item>
         <ReactBootStarp.NavDropdown.Divider />
         <ReactBootStarp.NavDropdown.Item onClick={() =>logOut()}>LogOut</ReactBootStarp.NavDropdown.Item>
@@ -130,8 +130,8 @@ const UpdateComponent=()=>{
             </div>
             
             <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center' }} >
-                <button type="button" id="submit" onClick={(e)=>UpdateCourse(e)} href="/admin/viewCourse">Submit</button>
-                <button type="button" id="cancle" href="/admin/viewCourse" >Cancle</button>
+                <button type="button" id="submit" onClick={(e)=>UpdateCourse(e)}>Submit</button>
+                <button type="button" id="cancle" onClick={()=>navigate(-1)}>Cancel</button>
             </div>
             </ReactBootStarp.Card.Body>
         </ReactBootStarp.Card>

@@ -66,7 +66,9 @@ public class ReviewController {
     @PutMapping("/{id}")
     public ResponseEntity<ReviewModel> EditReview(@PathVariable int id, @RequestBody ReviewModel reviewModel) {
         ReviewModel rv = reviewService.getReviewById(id);
-        reviewService.AddReview(reviewModel);
+        rv.setReview(reviewModel.getReview());
+        rv.setComment(reviewModel.getComment());
+        reviewService.AddReview(rv);
         return ResponseEntity.ok(rv);
     }
 
